@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Privately compare two CSV files by a key column. Find added, removed, changed and duplicate rows."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>CSV Diff Desk</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body><header class="top"><div class="frame"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-12 0v9m6-9v9"/></svg> CSV Diff Desk</div><span class="privacy">Files stay in your browser</span></div></header>
+<main class="frame"><header class="intro"><div><h1>See what changed.</h1><p>Compare two CSV exports by a key column. Spot added, removed and edited records, plus keys that need a closer look.</p></div><button id="sample" class="button" type="button">Try sample data</button></header>
+<div class="layout"><div>
+<section class="panel" aria-labelledby="file-title"><div class="heading"><span class="step" aria-hidden="true">1</span><h2 id="file-title">Choose two CSV exports</h2></div>
+<p class="note">UTF-8 with headers. Up to 2 MiB per file.</p>
+<label class="field" for="before">Before<input id="before" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label><p class="status" id="before-status" role="status"></p>
+<label class="field" for="after">After<input id="after" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label><p class="status" id="after-status" role="status"></p>
+<label class="field" for="delimiter">Delimiter<select id="delimiter"><option value="auto">Detect for each file</option><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab</option></select></label>
+</section>
+<section class="panel" aria-labelledby="key-title"><div class="heading"><span class="step" aria-hidden="true">2</span><h2 id="key-title">Match by a key</h2></div>
+<label class="field" for="key">Key column<select id="key" disabled><option value="">Choose both files first</option></select></label>
+<p class="help data-note">Choose an identifier that is unique in each file, such as a product ID. Keys and values match exactly, including case and spaces.</p>
+</section></div>
+<section class="panel" aria-labelledby="results-title"><div class="heading"><span class="step" aria-hidden="true">3</span><h2 id="results-title">Review differences</h2></div>
+<div class="tools"><p class="note" id="summary" aria-live="polite">Choose files or try the sample.</p><div class="actions"><button id="clear" class="button" type="button" disabled>Clear</button><button id="download" class="button primary" type="button" disabled>Download report</button></div></div>
+<p id="export-status" class="status" role="status"></p>
+<div id="metrics" class="metrics" aria-label="Result counts" hidden></div>
+<p id="schema" class="status" hidden></p>
+<div id="filter-area" hidden><label class="field" for="filter">Show<select id="filter"><option value="">All differences</option><option value="added">Added</option><option value="removed">Removed</option><option value="changed">Changed</option><option value="duplicate">Duplicate keys</option><option value="blank">Blank keys</option></select></label></div>
+<div id="empty" class="empty"><strong>Nothing to compare yet</strong><p class="muted">Load the fictional example to see a changed row and a duplicate key.</p></div>
+<div id="table" class="tablewrap" role="region" aria-label="Result rows" tabindex="0" hidden><table><thead><tr><th scope="col">Status and key</th><th scope="col">Source lines</th><th scope="col">Changes</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="status" id="truncated" hidden></p>
+<details><summary>How are duplicates and file columns handled?</summary><p>A key that appears more than once in either file is listed once as a duplicate and skipped for change matching. Blank keys are listed by source line and excluded. Only shared columns are compared; the app flags columns it finds in only one file. Report cells beginning with spreadsheet formula markers are prefixed with an apostrophe.</p></details>
+</section></div></main><footer class="footer frame"><p>Free and open source · MIT</p><p>No account, uploads or tracking</p></footer></body></html>

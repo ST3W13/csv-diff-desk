@@ -1,0 +1,15 @@
+{
+  "name": "csv-diff-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}
